@@ -3,6 +3,23 @@
 Same videos, same frames, both models. No training, both models are
 pretrained on COCO.
 
+## Why I tested this
+
+I kept hearing that RT-DETR is the newer, smarter detector, and YOLO
+is the fast one everyone actually uses. I wanted to see the difference
+myself, on real video, not on a benchmark table.
+
+So I ran both on the same three videos, frame by frame, and watched
+what each one actually sees. YOLO is fast and clean. RT-DETR sees
+more, even small things like traffic lights and handbags, but it is
+slower and noisier, with duplicate boxes and wrong labels at low
+confidence.
+
+The point is simple. Speed and accuracy are a tradeoff, and the right
+model depends on what you need. If you need real time, YOLO. If you
+need to catch small objects and can afford the wait, RT-DETR is worth
+a look.
+
 ## What it does
 
 - Runs YOLO11n and RT-DETR-L on the same frames of three sample videos.
