@@ -1,0 +1,137 @@
+{
+  "traffic_street": {
+    "yolo": {
+      "model": "YOLO11n",
+      "frames_run": 60,
+      "avg_inference_ms": 218.0,
+      "fps": 4.59,
+      "avg_detections_per_frame": 3.62,
+      "total_detections": 217,
+      "detections_by_class": {
+        "car": 153,
+        "bus": 52,
+        "truck": 10,
+        "motorcycle": 2
+      }
+    },
+    "rtdetr": {
+      "model": "RT-DETR-L",
+      "frames_run": 60,
+      "avg_inference_ms": 2473.7,
+      "fps": 0.4,
+      "avg_detections_per_frame": 11.95,
+      "total_detections": 717,
+      "detections_by_class": {
+        "car": 328,
+        "traffic light": 128,
+        "bus": 90,
+        "person": 85,
+        "truck": 76,
+        "motorcycle": 4,
+        "potted plant": 2,
+        "tv": 1,
+        "umbrella": 1,
+        "suitcase": 1,
+        "fire hydrant": 1
+      }
+    }
+  },
+  "people_crossing": {
+    "yolo": {
+      "model": "YOLO11n",
+      "frames_run": 60,
+      "avg_inference_ms": 154.7,
+      "fps": 6.46,
+      "avg_detections_per_frame": 11.87,
+      "total_detections": 712,
+      "detections_by_class": {
+        "person": 530,
+        "car": 128,
+        "bus": 22,
+        "truck": 17,
+        "suitcase": 4,
+        "motorcycle": 4,
+        "boat": 2,
+        "train": 1,
+        "bicycle": 1,
+        "traffic light": 1,
+        "handbag": 1,
+        "umbrella": 1
+      }
+    },
+    "rtdetr": {
+      "model": "RT-DETR-L",
+      "frames_run": 60,
+      "avg_inference_ms": 2391.9,
+      "fps": 0.42,
+      "avg_detections_per_frame": 63.32,
+      "total_detections": 3799,
+      "detections_by_class": {
+        "person": 1833,
+        "handbag": 595,
+        "car": 443,
+        "truck": 233,
+        "backpack": 226,
+        "traffic light": 169,
+        "bus": 164,
+        "parking meter": 50,
+        "bicycle": 33,
+        "suitcase": 20,
+        "fire hydrant": 8,
+        "umbrella": 7,
+        "bench": 5,
+        "motorcycle": 5,
+        "train": 3,
+        "tie": 2,
+        "book": 1,
+        "boat": 1,
+        "horse": 1
+      }
+    }
+  },
+  "traffic_light": {
+    "yolo": {
+      "model": "YOLO11n",
+      "frames_run": 60,
+      "avg_inference_ms": 158.4,
+      "fps": 6.31,
+      "avg_detections_per_frame": 17.68,
+      "total_detections": 1061,
+      "detections_by_class": {
+        "car": 539,
+        "person": 287,
+        "truck": 105,
+        "traffic light": 73,
+        "bus": 45,
+        "potted plant": 9,
+        "handbag": 2,
+        "backpack": 1
+      }
+    },
+    "rtdetr": {
+      "model": "RT-DETR-L",
+      "frames_run": 60,
+      "avg_inference_ms": 2538.8,
+      "fps": 0.39,
+      "avg_detections_per_frame": 44.55,
+      "total_detections": 2673,
+      "detections_by_class": {
+        "car": 1067,
+        "person": 672,
+        "traffic light": 406,
+        "truck": 163,
+        "handbag": 103,
+        "stop sign": 62,
+        "chair": 56,
+        "bus": 56,
+        "bench": 54,
+        "backpack": 18,
+        "suitcase": 10,
+        "fire hydrant": 2,
+        "motorcycle": 2,
+        "dog": 1,
+        "bicycle": 1
+      }
+    }
+  }
+}
