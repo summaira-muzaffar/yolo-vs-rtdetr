@@ -1,1 +1,97 @@
-# yolo-vs-rtdetr
+# YOLO vs RT-DETR on sample videos
+
+Same videos, same frames, both models. No training, both models are
+pretrained on COCO.
+
+## What it does
+
+- Runs YOLO11n and RT-DETR-L on the same frames of three sample videos.
+- Measures speed in FPS and counts detections per frame.
+- Writes a side-by-side video for each clip, YOLO on the left,
+  RT-DETR on the right.
+- `compare_full.py` runs both models on every frame of one video and
+  draws a live FPS counter on each half, so the speed difference is
+  visible while watching.
+
+## Videos
+
+Free stock videos from Mixkit, free licence.
+
+| Video | What it shows | Length |
+|---|---|---|
+| traffic_street.mp4 | Cars on a street | 17 s |
+| people_crossing.mp4 | Crowds crossing a junction | 20 s |
+| traffic_light.mp4 | Intersection with cars and people | 27 s |
+
+## How to run it
+
+```bash
+pip install -r requirements.txt
+python compare.py
+```
+
+That compares all three videos, 60 sampled frames each, and writes the
+results to `results/`.
+
+```bash
+python compare.py --videos traffic_light --frames 30 --conf 0.5
+python compare_full.py videos/traffic_light.mp4
+```
+
+The model weights (`yolo11n.pt`, `rtdetr-l.pt`) download themselves on
+the first run.
+
+## Results
+
+Measured on CPU, 60 sampled frames per video, confidence 0.25.
+
+| Video | Model | FPS | Avg detections / frame |
+|---|---|---|---|
+| traffic_street | YOLO11n | 4.59 | 3.62 |
+| traffic_street | RT-DETR-L | 0.40 | 11.95 |
+| people_crossing | YOLO11n | 6.46 | 11.87 |
+| people_crossing | RT-DETR-L | 0.42 | 63.32 |
+| traffic_light | YOLO11n | 6.31 | 17.68 |
+| traffic_light | RT-DETR-L | 0.39 | 44.55 |
+
+## What the numbers mean
+
+- YOLO is 7 to 14 times faster on CPU here. RT-DETR-L is a much
+  heavier model, about 1.4 seconds per frame on this CPU.
+- RT-DETR finds more per frame, including small things YOLO misses,
+  like traffic lights and handbags.
+- But at confidence 0.25 it is also noisier: overlapping duplicate
+  boxes on the same person, and some wrong labels. More detections
+  does not mean more correct detections.
+- YOLO is cleaner and faster. RT-DETR sees more small objects but
+  needs a higher confidence or filtering to clean up the extras.
+
+## GPU results
+
+Same videos, every frame, run on a Colab T4 GPU.
+
+| Video | Model | FPS | Avg detections / frame |
+|---|---|---|---|
+| traffic_light | YOLO11n | 79.7 | 17.8 |
+| traffic_light | RT-DETR-L | 25.9 | 44.7 |
+| traffic_street | YOLO11n | 63.6 | 3.7 |
+| traffic_street | RT-DETR-L | 24.0 | 12.1 |
+| people_crossing | YOLO11n | 79.3 | 11.8 |
+| people_crossing | RT-DETR-L | 23.2 | 62.4 |
+
+On GPU the gap shrinks to about 3 times, but YOLO still wins on
+speed, and RT-DETR still finds far more per frame.
+
+## Files
+
+| File | What it is |
+|---|---|
+| compare.py | Sampled-frame comparison for all videos |
+| compare_full.py | Full-video comparison with live FPS counters |
+| requirements.txt | Python packages |
+| videos/ | The three sample videos |
+| results/ | Results table, full numbers, side-by-side videos |
+
+## License
+
+MIT. See LICENSE.
