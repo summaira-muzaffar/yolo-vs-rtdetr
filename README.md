@@ -1,4 +1,14 @@
-# YOLO vs RT-DETR on sample videos
+<div align="center">
+
+<h1>YOLO vs RT-DETR</h1>
+
+**Same videos, same frames, both models. The fast one wins on speed, the heavy one sees more.**
+
+![Licence MIT](https://img.shields.io/badge/Licence-MIT-green) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![YOLO11n](https://img.shields.io/badge/YOLO11n-dc2626) ![RT-DETR-L](https://img.shields.io/badge/RT--DETR--L-2563eb)
+
+[Why I tested this](#why-i-tested-this) · [What it does](#what-it-does) · [How it works](#how-it-works) · [Results](#results) · [How to run it](#how-to-run-it)
+
+</div>
 
 Same videos, same frames, both models. No training, both models are
 pretrained on COCO.
