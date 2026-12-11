@@ -30,6 +30,17 @@ a look.
   draws a live FPS counter on each half, so the speed difference is
   visible while watching.
 
+## How it works
+
+![Architecture](architecture.svg)
+
+- It takes the same frames from three sample videos in videos/.
+- compare.py runs YOLO11n and RT-DETR-L on those frames.
+- FPS means frames per second, so a higher FPS means a faster model.
+- It counts how many objects each model finds in each frame.
+- It writes a side by side video for each clip, with YOLO on the left and RT-DETR on the right.
+- compare_full.py runs every frame of one video and shows a live FPS counter on each half.
+
 ## Videos
 
 Free stock videos from Mixkit, free licence.
